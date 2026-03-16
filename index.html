@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ayuda a Cinnamoroll ❤️</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+background:#5c9bd6;
+}
+
+/* panel */
+
+.panel{
+margin:20px auto;
+width:90%;
+max-width:600px;
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+border:2px dashed #8fd3ff;
+}
+
+h1{
+margin:5px;
+}
+
+.sub{
+color:#3b6b86;
+font-size:14px;
+}
+
+/* contador */
+
+#contador{
+font-size:20px;
+margin-top:10px;
+}
+
+/* barra progreso */
+
+.barra{
+height:12px;
+width:100%;
+background:#e7f6ff;
+border-radius:20px;
+overflow:hidden;
+margin-top:5px;
+}
+
+.barra div{
+height:100%;
+width:0%;
+background:#7ed0ff;
+transition:0.3s;
+}
+
+/* corazones */
+
+.corazon{
+position:absolute;
+font-size:32px;
+cursor:pointer;
+animation:caer 5s linear forwards;
+user-select:none;
+}
+
+@keyframes caer{
+0%{transform:translateY(-50px);}
+100%{transform:translateY(110vh);}
+}
+
+/* cinnamoroll */
+
+#cinna{
+position:fixed;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+width:25vw;
+max-width:120px;
+animation:saltar 1s infinite;
+filter:drop-shadow(0 8px 8px rgba(0,0,0,0.25));
+}
+
+@keyframes saltar{
+0%{transform:translateX(-50%) translateY(0);}
+50%{transform:translateX(-50%) translateY(-10px);}
+100%{transform:translateX(-50%) translateY(0);}
+}
+
+/* mensaje final */
+
+#mensajeFinal{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.25);
+font-size:22px;
+max-width:90%;
+}
+
+/* ajustes para celular */
+
+@media (max-width:600px){
+
+h1{
+font-size:20px;
+}
+
+.sub{
+font-size:13px;
+}
+
+.corazon{
+font-size:40px;
+}
+
+#contador{
+font-size:18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="panel">
+
+<h1>Ayuda a Cinnamoroll a juntar corazones ❤️</h1>
+
+<p class="sub">
+Haz clic en los corazones que caen. Cuando juntes 10 aparecerá un mensaje especial 💌
+</p>
+
+<div id="contador">Corazones: 0 / 10</div>
+
+<div class="barra">
+<div id="barra"></div>
+</div>
+
+</div>
+
+<img id="cinna" src="cinnamoroll-removebg-preview.png">
+
+<div id="mensajeFinal">
+
+💌 <br><br>
+
+ESOOOO AMOOOOOR Cinnamoroll juntó todos los corazones gracias a tii ❤️❤️<br><br>
+
+Pero el más importante...<br>
+
+<strong>ya lo tienes tú mi niña bella, te amo eres simplemente increible y eres escencial para mi vida TE AMO MOOOOR ❤️❤️❤️❤️</strong>
+
+</div>
+
+<audio id="musica" loop>
+<source src="Every Time I Close My Eyes.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let corazones = 0;
+const meta = 10;
+let musicaIniciada = false;
+
+function crearCorazon(){
+
+let c = document.createElement("div");
+c.className = "corazon";
+c.innerHTML = "❤️";
+
+c.style.left = Math.random()*90 + "vw";
+
+c.onclick = function(){
+
+corazones++;
+
+if(!musicaIniciada){
+document.getElementById("musica").play();
+musicaIniciada = true;
+}
+
+document.getElementById("contador").innerText =
+"Corazones: " + corazones + " / " + meta;
+
+document.getElementById("barra").style.width =
+(corazones/meta*100) + "%";
+
+c.remove();
+
+if(corazones >= meta){
+
+document.querySelector(".panel").style.display="none";
+
+document.getElementById("mensajeFinal").style.display="block";
+
+}
+
+};
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},5000);
+
+}
+
+setInterval(crearCorazon,700);
+
+</script>
+
+</body>
+
+</html>
